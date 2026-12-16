@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050817">
+  <title>Invitación – Promoción 2026 · IESP La Salle Urubamba</title>
+  <meta name="description" content="Celebración de Graduación – Promoción 2026 de Desarrollo de Sistemas de Información, IESP La Salle – Urubamba. Jueves 17 de diciembre, 6:00 p. m., Local de eventos Mayupata.">
+  <meta property="og:title" content="Invitación – Promoción 2026">
+  <meta property="og:description" content="Celebración de Graduación · Jueves 17 de diciembre · 6:00 p. m. · Local de eventos Mayupata, Urubamba">
+  <meta property="og:image" content="assets/img/foto1.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%230A1236%27/%3E%3Cpath d=%27M2 9l10-5 10 5-10 5z%27 fill=%27%23F2D27A%27/%3E%3Cpath d=%27M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5%27 fill=%27none%27 stroke=%27%23F2D27A%27 stroke-width=%271.6%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Mundo 3D (Three.js) -->
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-grain" aria-hidden="true"></div>
+
+  <!-- Cargador -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-ring"></div>
+    <p class="loader-txt">Preparando su invitación…</p>
+  </div>
+
+  <main id="stage">
+
+    <!-- 0 · Sobre -->
+    <section class="scene" data-scene="0">
+      <div class="sq col gap-22">
+        <p class="kicker in">IESP LA SALLE – URUBAMBA</p>
+        <h1 class="script in" style="--d:.2s; font-size:56px">Promoción 2026</h1>
+
+        <div class="env-wrap">
+          <div class="rays" aria-hidden="true"></div>
+          <button class="envelope" data-action="open" aria-label="Abrir la invitación">
+            <span class="env-back"></span>
+            <span class="letter">
+              <span class="letter-in">
+                <span class="letter-kicker">IESP LA SALLE · URUBAMBA</span>
+                <span class="letter-title">Invitación</span>
+                <span class="letter-rule"></span>
+                <span class="letter-sub">GRADUACIÓN · PROMOCIÓN 2026</span>
+              </span>
+            </span>
+            <span class="env-front"></span>
+            <span class="flap"></span>
+            <span class="env-edge"></span>
+            <span class="seal pulse">LS</span>
+          </button>
+        </div>
+
+        <p class="lead in" style="--d:.5s">Para nuestros maestros, familiares y amigos</p>
+        <button class="btn-open bob" data-action="open">TOCA PARA ABRIR</button>
+        <p class="hint">Con música · sube el volumen</p>
+      </div>
+      <div class="flash" aria-hidden="true"></div>
+    </section>
+
+    <!-- 1 · Título -->
+    <section class="scene" data-scene="1">
+      <div class="sq col gap-14">
+        <svg class="in" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#F2D27A" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/><path d="M22 9v6"/></svg>
+        <p class="kicker in" style="--d:.3s">CELEBRACIÓN DE GRADUACIÓN</p>
+        <p class="script in" style="--d:.6s; font-size:64px; color:#FFF6DA">Promoción</p>
+        <!-- Aquí las partículas 3D forman el "2026" -->
+        <div class="particle-slot" data-slot="2026" aria-label="2026" role="img">
+          <span class="gold fallback-only" style="font-family:'Cinzel',serif;font-weight:700;font-size:92px;letter-spacing:4px">2026</span>
+        </div>
+        <div class="rule in" style="--d:2.2s"></div>
+        <p class="in body-xl" style="--d:2.5s; max-width:320px">Desarrollo de Sistemas de Información</p>
+        <p class="kicker in" style="--d:2.9s; font-size:13px; letter-spacing:2px; color:#C9D2F5">IESP La Salle – Urubamba</p>
+      </div>
+    </section>
+
+    <!-- 2 · Invitación -->
+    <section class="scene" data-scene="2">
+      <div class="sq">
+        <div class="prose">
+          <p class="kicker in" style="margin-bottom:4px">INVITACIÓN</p>
+          <p class="in soft" style="--d:.6s">Queridos maestros, familiares y amigos:</p>
+          <p class="in" style="--d:2s">los estudiantes de la promoción 2026 de Desarrollo de Sistemas de Información del IESP La Salle – Urubamba</p>
+          <p class="in" style="--d:4s">tenemos la alegría de hacerles llegar una <span class="hl">cordial invitación</span></p>
+          <p class="in" style="--d:5.4s">para que nos acompañen en nuestra celebración de graduación.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Honor -->
+    <section class="scene" data-scene="3">
+      <div class="sq">
+        <div class="prose" style="gap:16px">
+          <p class="in">A nuestros <span class="hl">maestros</span>, por su guía y su paciencia;</p>
+          <p class="in" style="--d:1.6s">a nuestros <span class="hl">familiares</span>, por su amor y su sacrificio;</p>
+          <p class="in" style="--d:3.2s">a nuestros <span class="hl">amigos</span>, por cada momento compartido.</p>
+          <p class="in soft" style="--d:4.8s">Su compañía hará aún más especial esta noche en la que celebramos</p>
+          <p class="in gold motto" style="--d:6.4s">el esfuerzo, los sueños y las metas alcanzadas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Galería 3D -->
+    <section class="scene scene-gallery" data-scene="4">
+      <div class="gallery-head">
+        <p class="kicker in">NUESTRA HISTORIA</p>
+        <p class="script in" style="--d:.3s; font-size:46px; color:#FFF6DA">Juntos llegamos aquí</p>
+      </div>
+      <div class="gallery-foot">
+        <p class="caption in" style="--d:1s" data-caption>Aventuras compartidas</p>
+        <p class="hint in" style="--d:1.4s">Desliza para girar · toca una foto para verla</p>
+        <div class="fallback-only strip">
+          <img src="assets/img/foto1.jpg" alt="Salida de campo de la promoción" loading="lazy">
+          <img src="assets/img/foto2.jpg" alt="Mural: Hoy me comprometo a ser parte del cambio" loading="lazy">
+          <img src="assets/img/foto3.jpg" alt="Almuerzo de la promoción" loading="lazy">
+          <img src="assets/img/foto4.jpg" alt="Feria de productos andinos" loading="lazy">
+          <img src="assets/img/foto5.jpg" alt="Danza tradicional" loading="lazy">
+          <img src="assets/img/foto6.jpg" alt="Día de campo de la promoción" loading="lazy">
+          <img src="assets/img/foto7.jpg" alt="Celebración de la promoción en el aula" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Detalles -->
+    <section class="scene" data-scene="5">
+      <div class="sq">
+        <div class="details">
+          <p class="script in" style="font-size:50px; color:#FFF6DA">Los esperamos</p>
+          <div class="card zm" style="--d:.4s">
+            <div class="row in" style="--d:1s">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2D27A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              <div><p class="label">FECHA</p><p class="val">Jueves 17 de diciembre</p></div>
+            </div>
+            <div class="row in" style="--d:1.8s">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2D27A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><p class="label">HORA</p><p class="val">6:00 p. m.</p></div>
+            </div>
+            <div class="row in" style="--d:2.6s">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2D27A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <div><p class="label">LUGAR</p><p class="val" style="font-size:21px;line-height:1.25">Local de eventos Mayupata</p><p class="sub">al costado del Coliseo de Urubamba</p></div>
+            </div>
+          </div>
+          <div class="countdown in" style="--d:3.4s" data-countdown>
+            <div><b data-cd="d">00</b><span>días</span></div>
+            <div><b data-cd="h">00</b><span>horas</span></div>
+            <div><b data-cd="m">00</b><span>min</span></div>
+            <div><b data-cd="s">00</b><span>seg</span></div>
+          </div>
+          <p class="cd-msg in" style="--d:3.4s" data-cdmsg hidden></p>
+          <a class="btn-gold in" style="--d:4s" href="https://www.google.com/maps/place/Mayupata+eventos/@-13.3099741,-72.1134169,17z/data=!4m6!3m5!1s0x916ddd9f86112487:0xacf1060e3a08d43a!8m2!3d-13.3099741!4d-72.1134169!16s%2Fg%2F11t629j_vz" target="_blank" rel="noopener">CÓMO LLEGAR</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Despedida -->
+    <section class="scene" data-scene="6">
+      <div class="sq">
+        <div class="prose" style="align-items:center; gap:18px">
+          <p class="in body-xl">Esperamos de todo corazón que puedan acompañarnos y compartir con nosotros esta alegría.</p>
+          <p class="in soft" style="--d:1s; font-size:20px">Maestros, familiares y amigos: ¡los esperamos!</p>
+          <div class="rule in" style="--d:1.6s; width:120px"></div>
+          <p class="in soft" style="--d:2.4s; font-size:21px">Con mucho aprecio y gratitud,</p>
+          <p class="zm gold script" style="--d:3.2s; font-size:60px; line-height:1.1; padding:0 8px">Promoción 2026</p>
+          <p class="kicker in" style="--d:4s; font-size:14px; letter-spacing:2px; line-height:1.5; color:#fff">Desarrollo de Sistemas de Información</p>
+          <button class="btn-ghost in" style="--d:5.2s" data-action="replay">VER DE NUEVO</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de progreso + controles -->
+    <div id="progress" aria-hidden="true"></div>
+    <nav id="controls" aria-label="Controles de la invitación">
+      <button class="nb" data-action="prev" aria-label="Escena anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="nb" data-action="sound" aria-label="Silenciar música">
+        <svg class="ic-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg class="ic-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+      </button>
+      <button class="nb" data-action="next" aria-label="Escena siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </nav>
+  </main>
+
+  <!-- Visor de fotos -->
+  <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button class="nb lb-close" data-action="close-lightbox" aria-label="Cerrar foto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Mejora de fotos</title>
+<pre id="log">Procesando…</pre>
+<script>
+// Mejora las fotos de assets/img/original → assets/img
+// 1) escala ×2 (máx. 3200 px) con suavizado de alta calidad
+// 2) niveles automáticos (negros/blancos al 0.4 % / 99.6 %) sin alterar el balance de color
+// 3) curva de contraste suave + realce de color (vibrance)
+// 4) enfoque (máscara de desenfoque) para recuperar detalle
+const log = (t) => (document.getElementById('log').textContent += '\n' + t);
+
+async function enhance(name) {
+  const img = new Image();
+  img.src = '../assets/img/original/' + name + '?v=' + Date.now();
+  await img.decode();
+  const scale = Math.min(2, 3200 / Math.max(img.width, img.height));
+  const W = Math.round(img.width * scale), H = Math.round(img.height * scale);
+
+  // 1) Escalado en dos pasos con suavizado alto
+  const up = document.createElement('canvas'); up.width = W; up.height = H;
+  const u = up.getContext('2d', { willReadFrequently: true });
+  u.imageSmoothingEnabled = true; u.imageSmoothingQuality = 'high';
+  u.drawImage(img, 0, 0, W, H);
+
+  // Versión desenfocada para la máscara de enfoque
+  const bl = document.createElement('canvas'); bl.width = W; bl.height = H;
+  const b = bl.getContext('2d', { willReadFrequently: true });
+  b.filter = `blur(${(1.1 * scale).toFixed(2)}px)`;
+  b.drawImage(up, 0, 0);
+
+  const id = u.getImageData(0, 0, W, H), d = id.data;
+  const bd = b.getImageData(0, 0, W, H).data;
+
+  // 2) Niveles automáticos por luminancia
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 16) hist[(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0]++;
+  const total = hist.reduce((a, v) => a + v, 0);
+  let acc = 0, lo = 0, hi = 255;
+  for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > total * 0.004) { lo = v; break; } }
+  acc = 0;
+  for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > total * 0.004) { hi = v; break; } }
+  lo = Math.min(lo, 40); hi = Math.max(hi, 200);
+  const span = Math.max(1, hi - lo);
+
+  // Tabla: niveles + curva S suave
+  const lut = new Float32Array(256);
+  for (let v = 0; v < 256; v++) {
+    let x = Math.min(1, Math.max(0, (v - lo) / span));
+    const s = x * x * (3 - 2 * x); // curva S (contraste suave)
+    lut[v] = (x * 0.72 + s * 0.28) * 255;
+  }
+
+  const AMT = 0.75, VIB = 0.22;
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i], g = d[i + 1], bb = d[i + 2];
+    // 4) enfoque
+    r += (r - bd[i]) * AMT; g += (g - bd[i + 1]) * AMT; bb += (bb - bd[i + 2]) * AMT;
+    r = lut[Math.max(0, Math.min(255, r)) | 0];
+    g = lut[Math.max(0, Math.min(255, g)) | 0];
+    bb = lut[Math.max(0, Math.min(255, bb)) | 0];
+    // 3) vibrance: satura más los colores apagados
+    const mx = Math.max(r, g, bb), mn = Math.min(r, g, bb);
+    const sat = mx ? (mx - mn) / mx : 0;
+    const k = 1 + VIB * (1 - sat);
+    const L = 0.299 * r + 0.587 * g + 0.114 * bb;
+    d[i] = Math.max(0, Math.min(255, L + (r - L) * k));
+    d[i + 1] = Math.max(0, Math.min(255, L + (g - L) * k));
+    d[i + 2] = Math.max(0, Math.min(255, L + (bb - L) * k));
+  }
+  u.putImageData(id, 0, 0);
+  const url = up.toDataURL('image/jpeg', 0.92);
+  await fetch('/__save/' + name, { method: 'POST', body: url });
+  log(`${name}: ${img.width}×${img.height} → ${W}×${H}  (niveles ${lo}–${hi})`);
+}
+
+(async () => {
+  for (let i = 1; i <= 7; i++) await enhance(`foto${i}.jpg`);
+  log('LISTO');
+})().catch((e) => log('ERROR ' + e));
+</script>

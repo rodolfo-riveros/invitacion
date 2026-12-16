@@ -1,0 +1,5 @@
+# Configuración local y archivos de prueba
+.claude/settings.local.json
+.claude/shot.jpg
+.DS_Store
+Thumbs.db
